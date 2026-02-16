@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hey Steve 💙</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #0a1f44, #000000);
+            font-family: 'Courier New', monospace;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 700px;
+            padding: 40px;
+        }
+
+        #title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1e90ff;
+            margin-bottom: 30px;
+        }
+
+        #message {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1e90ff;
+            white-space: pre-line;
+            border-right: 3px solid #1e90ff;
+            display: inline-block;
+            padding-right: 5px;
+            min-height: 200px;
+        }
+
+        .cursor-blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 10px 25px;
+            background: #1e90ff;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d6efd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="title">Hey Steve 💙</div>
+    <div id="message" class="cursor-blink"></div>
+    <br>
+    <button onclick="startTyping()">Open Message</button>
+</div>
+
+<script>
+
+    const text = `Hi Steve, you're a wonderful person 🌸😂,
+
+I appreciate you, our friendship, our indulgence in alcohol, our memories, the gossip and you deserve to know that, my one and only.
+
+You're the real dealllll mzeee
+
+Xoxo Emilyyyy🌸🌸
+
+I hope this made you smile.`;
+
+    let index = 0;
+
+    function startTyping() {
+        document.querySelector("button").style.display = "none";
+        typeLetter();
+    }
+
+    function typeLetter() {
+        if (index < text.length) {
+            document.getElementById("message").innerHTML += text.charAt(index);
+            index++;
+            setTimeout(typeLetter, 40); // typing speed (lower = faster)
+        }
+    }
+
+</script>
+
+</body>
+</html>
